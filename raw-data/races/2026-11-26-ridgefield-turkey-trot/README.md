@@ -11,14 +11,14 @@ Boys & Girls Club of Ridgefield Turkey Trot, Ridgefield, CT, Thursday, November 
 | Overall | 248 of 1,220 finishers |
 | Men | 172 of 611 |
 | M 30-39 | 33 of 92 |
-| Start | 8:12:16 AM ET (gun) |
-| Finish | about 8:38:06 AM ET |
+| Start | 8:32:16 AM ET (gun) |
+| Finish | about 8:58:06 AM ET |
 
 The emailed results first showed 25:51; the race corrected results afterwards, and ChronoTrack now shows 25:50.3.
 
 ## Finish video
 
-The race filmed the finish line with one camera (a 40-minute recording starting at 8:27:06 AM ET) and posted a 20-second clip per runner. Andrew crosses the mat at about **11 seconds** into the clip, on the left of the frame: teal-blue shirt, bib 379, orange mirrored sunglasses, black shorts. A spectator in a fur-hooded coat blocks the camera for a moment just before.
+The race filmed the finish line with one camera (a 40-minute recording starting at 8:47:06 AM ET) and posted a 20-second clip per runner. Andrew crosses the mat at about **11 seconds** into the clip, on the left of the frame: teal-blue shirt, bib 379, orange mirrored sunglasses, black shorts. A spectator in a fur-hooded coat blocks the camera for a moment just before.
 
 How the clip was matched (Nov 28, 2026):
 1. **Time:** the chip time puts the finish 660.4 s into the finish camera's recording; ChronoTrack's clip for the entry starts at 650 s.
