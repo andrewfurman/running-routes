@@ -1,0 +1,23 @@
+{
+  "race": "Boys & Girls Club of Ridgefield Turkey Trot",
+  "date": "2026-11-26",
+  "location": "Ridgefield, CT",
+  "distance": "5K",
+  "bib": "379",
+  "chip_time": "25:50.3",
+  "chip_time_ms": 1550320,
+  "gun_time_ms": 1550320,
+  "start_et": "2026-11-26T08:12:16-05:00",
+  "rank": {"overall": [248, 1220], "male": [172, 611], "m30_39": [33, 92]},
+  "chronotrack": {"event_id": 94565, "race_id": 251233, "entry_id": 81403586},
+  "finish_video": {
+    "source": "ChronoTrack finish camera, video 41765 (94565_26RFTTVid.mp4), clip start 650 s, 20 s",
+    "crossing_in_clip_s": 11.2,
+    "matched_by": ["chip time vs camera offset (660.4 s)", "bib 379 visible", "face and outfit vs post-race family photo"],
+    "r2_bucket": "running-routes-media",
+    "r2_video": "races/2026-11-26-ridgefield-turkey-trot-finish.mp4",
+    "r2_poster": "races/2026-11-26-ridgefield-turkey-trot-finish.jpg",
+    "video_sha256": "56e72722b6a72513c7153f9ce70658438365388fba32d5c705fce34042e9c842",
+    "public_on_site": false
+  }
+}
