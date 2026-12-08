@@ -27,6 +27,13 @@ function washingtonRegion(point:Position){
  if(!inRing(point,outer)||holes.some(hole=>inRing(point,hole)))return undefined
  return distance(point,[-122.33,47.61])<45?'Seattle, WA':'Washington State, WA'
 }
+// Upper New York Bay (cruise harbor) joins NYC; the Hudson Valley / Catskills corridor between NYC and Albany groups as Upstate New York.
+function newYorkAreaRegion(point:Position){
+ const [lon,lat]=point
+ if(lon >= -74.09 && lon <= -74.00 && lat >= 40.58 && lat <= 40.71)return 'New York City, NY'
+ if(lon >= -75.2 && lon <= -73.52 && lat >= 41.15 && lat <= 42.75)return 'Upstate New York, NY'
+ return undefined
+}
 export function historyAreas(tracks?:FeatureCollection) {
  const areas:{center:Position;points:Position[];count:number;label:string;fallbackLabel:string;miles:number;distanceMissing:number;region?:string;activities:FeatureCollection['features']}[]=[]
  const seen=new Set<string>()
@@ -37,7 +44,7 @@ export function historyAreas(tracks?:FeatureCollection) {
   if(!points.length)continue
   const xs=points.map(p=>p[0]).sort((a,b)=>a-b),ys=points.map(p=>p[1]).sort((a,b)=>a-b)
   const center:Position=[xs[Math.floor(xs.length/2)],ys[Math.floor(ys.length/2)]]
-  const boundaryRegion=washingtonRegion(center)||regionFor(center)
+  const boundaryRegion=washingtonRegion(center)||regionFor(center)||newYorkAreaRegion(center)
   const nearbyTown=!boundaryRegion&&distance(center,[-75.3,39.98])<90?[...localTowns].sort((a,b)=>distance(a.center as Position,center)-distance(b.center as Position,center))[0]:undefined
   const region=boundaryRegion||(nearbyTown&&distance(nearbyTown.center as Position,center)<12?nearbyTown.label:undefined)
   let area=areas.find(a=>region?a.region===region:!a.region&&distance(a.center,center)<45)
@@ -48,7 +55,7 @@ export function historyAreas(tracks?:FeatureCollection) {
  for(const area of areas){if(area.region){area.label=area.region;area.fallbackLabel=area.region;continue}const nearest=[...anchors].sort((a,b)=>distance([a[1],a[2]],area.center)-distance([b[1],b[2]],area.center))[0];area.fallbackLabel=distance([nearest[1],nearest[2]],area.center)<100?nearest[0]:`${area.center[1].toFixed(2)}°, ${area.center[0].toFixed(2)}°`;const named=[...cityNames].sort((a,b)=>distance(a.center as Position,area.center)-distance(b.center as Position,area.center))[0];area.label=named&&distance(named.center as Position,area.center)<15?named.label:area.fallbackLabel.includes('°')?'New activity area':area.fallbackLabel}
  for(const area of areas)if(!area.region&&['Havertown / Philadelphia','New York / New Jersey'].includes(area.label))area.label='Other '+area.label+' area'
  // Regional presentation group: preserve the existing midpoint assignment and sum whole activities.
- const mainlineTowns=new Set(['Havertown, PA','Narberth, PA','Bryn Mawr, PA','Ardmore, PA','Broomall, PA','Penn Wynne, PA','Drexel Hill, PA'])
+ const mainlineTowns=new Set(['Havertown, PA','Narberth, PA','Bryn Mawr, PA','Ardmore, PA','Broomall, PA','Penn Wynne, PA','Drexel Hill, PA','Media, PA'])
  for(const area of areas){if(mainlineTowns.has(area.label))area.label='Mainline Pennsylvania';if(area.label.startsWith('Atlantic Ocean'))area.label='Atlantic Ocean'}
  for(const area of areas)area.label=cityLabel(area.label)
  const combined=new Map<string,(typeof areas)[number]>()
