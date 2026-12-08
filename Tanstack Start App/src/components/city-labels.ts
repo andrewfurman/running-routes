@@ -3,6 +3,7 @@ const labels:Record<string,string>={
  'Mainline Pennsylvania':'Mainline, PA','San Francisco Bay Area':'SF Bay, CA','Chicago / Milwaukee':'Chicago Area, IL','Chicago area, IL':'Chicago Area, IL','Cancún / Riviera Maya':'Cancun, MX','New Orleans / Louisiana':'New Orleans, LA',
  'Allentown, PA':'Allentown Greater Area, PA','Center Valley, PA':'Allentown Greater Area, PA','Coopersburg, PA':'Allentown Greater Area, PA',
  'Wildwood, NJ':'Jersey Shore, NJ','Ocean City, NJ':'Jersey Shore, NJ',
+ 'Miami Beach, FL':'Miami, FL','Lake Lucerne, FL':'Miami, FL',
  'Tannersville, NY':'Upstate New York, NY','Hudson, NY':'Upstate New York, NY','Kenoza Lake, NY':'Upstate New York, NY',
  'Paoli, PA':'Mainline, PA','Media, PA':'Mainline, PA','Wayne, PA':'Outer Philly Suburbs, PA','King of Prussia, PA':'Outer Philly Suburbs, PA','Village Green-Green Ridge, PA':'Outer Philly Suburbs, PA',
  'Maple Glen, PA':'Outer Philly Suburbs, PA','Horsham, PA':'Outer Philly Suburbs, PA','Willow Grove, PA':'Outer Philly Suburbs, PA','West Conshohocken, PA':'Outer Philly Suburbs, PA','outer Philly suburbs':'Outer Philly Suburbs, PA','Wilton, CT':'Ridgefield, CT',

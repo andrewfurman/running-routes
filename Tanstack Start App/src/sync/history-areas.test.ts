@@ -125,3 +125,13 @@ test('Puerto Rico and Berlin use spelled-out display labels',()=>{
  assert.deepEqual(areas.find(a=>a.label==='Puerto Rico')?.activities,[pr])
  assert.deepEqual(areas.find(a=>a.label==='Berlin, Germany')?.activities,[berlin])
 })
+
+test('Miami Beach and Lake Lucerne combine as Miami, FL',()=>{
+ const beach=feature('miami-beach',[-80.12273,25.80722],1609.344)
+ const lucerne=feature('lake-lucerne',[-80.23296,25.95712],3218.688)
+ const areas=historyAreas({type:'FeatureCollection',features:[beach,lucerne]})
+ assert.equal(areas.length,1)
+ assert.equal(areas[0].label,'Miami, FL')
+ assert.deepEqual(areas[0].activities,[beach,lucerne])
+ assert.equal(areas[0].miles,3)
+})
